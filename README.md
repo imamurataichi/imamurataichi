@@ -8,8 +8,8 @@ iPadでの学習体験をテーマに、SwiftUIを使ったアプリ開発に取
 | Project | What I built | Technologies |
 | --- | --- | --- |
 | [Folia](projects/folia/README.md) | ノート・タスク・目標を統合するネイティブアプリ。開発画面、技術設計、検証成果を公開しています。 | SwiftUI, SQLite, CloudKit, Kotlin, GTK |
-| [Notebook Air](https://github.com/taicheese2020-design/notebook-air-showcase) | iPad-first notebook appの公開コードショーケース。書く・整理する・復習する学習フローを設計中です。 | SwiftUI, PencilKit, PDFKit, SwiftData |
-| [Kosen C Coursework](https://github.com/taicheese2020-design/kosen-c-coursework) | 高専で取り組んだC言語課題を、基礎から再帰まで学習の流れに沿って整理したソース集です。 | C17, Make |
+| [Notebook Air](https://github.com/imamurataichi/notebook-air-showcase) | iPad-first notebook appの公開コードショーケース。書く・整理する・復習する学習フローを設計中です。 | SwiftUI, PencilKit, PDFKit, SwiftData |
+| [Kosen C Coursework](https://github.com/imamurataichi/kosen-c-coursework) | 高専で取り組んだC言語課題を、基礎から再帰まで学習の流れに沿って整理したソース集です。 | C17, Make |
 
 ## Interests
 
