@@ -46,6 +46,16 @@ Folia は、ノート・タスク・プロジェクト・目標をひとつの�
 
 Android版はRobolectricのネイティブ描画を使ったUIテストで取得した開発画面です。架空の旅行データを表示しており、実機撮影ではありません。狭い画面では下部ナビゲーション、広い画面ではナビゲーションレールと一覧・詳細の並列表示に切り替えます。
 
+### Windows版：画面設計
+
+<p align="center">
+  <img src="images/windows-concept.png" width="95%" alt="Windows版の画面設計案：左にページ一覧、中央にノート、右に目標と次のタスク">
+</p>
+
+**画面設計案（実際に動作するアプリのスクリーンショットではありません）**。Windowsの広いデスクトップでは、ページの階層、本文編集、目標と次のタスクを同時に見られる構成を検討しています。ウィンドウの幅に応じて右側の情報パネルを折りたたむほか、Ctrl+Kで検索、Ctrl+Nで新規ページといったデスクトップ向け操作を想定。標準アイコン、キーボード操作、日本語IME、Narrator、ハイコントラストを検証項目に含めます。
+
+ローカルSQLiteへの保存とJSONによる明示的なインポート／エクスポートを初期方針とし、既存のデータを上書きしない設計です。Windows実機での動作確認・配布状況は未確認のため、ここでは設計成果として紹介しています。
+
 Linux版はGUIの実行確認が残っているため、スクリーンショットの掲載は実際の動作確認後に行います。
 
 ## UI / UX デザイン
@@ -60,6 +70,7 @@ Linux版はGUIの実行確認が残っているため、スクリーンショッ
 | --- | --- | --- |
 | Apple | [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)・[Liquid Glassの採用](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass) | iPhoneのタブバーとiPad・Macのサイドバー、標準のナビゲーション・SF Symbols、対応OSのLiquid Glass素材、システム外観 |
 | Android | [Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)・[Adaptive apps](https://developer.android.com/develop/ui/compose/layouts/adaptive/get-started-with-adaptive-apps) | Material 3の標準コンポーネント、Material Youの配色、画面幅に応じたナビゲーションと一覧・詳細表示 |
+| Windows | [Windows design guidelines / Fluent Design](https://learn.microsoft.com/en-us/windows/apps/design/)・[WinUI 3](https://learn.microsoft.com/en-us/windows/apps/winui/winui3/) | 左のナビゲーション、中央の本文、右の情報パネル、標準キーボード・アイコンとアクセシビリティ（設計案） |
 | Linux | [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/) | GTK 4・Libadwaita、GNOME向け標準ウィジェットとサイドバーを用いたデスクトップ設計 |
 
 ### Foliaで重視している体験
@@ -91,6 +102,7 @@ Linux版はGUIの実行確認が残っているため、スクリーンショッ
 | --- | --- | --- | --- |
 | Apple（iPhone・iPad・Mac・Vision Pro） | Swift / SwiftUI、必要箇所にUIKit・AppKit | SQLite、CloudKit | 開発版。Mac起動・iOS/iPadOSシミュレータ試験等を実施 |
 | Android | Kotlin、Jetpack Compose、Material 3 | Room、DataStore、Coroutines | 開発版。JSON互換と端末内保存を軸に開発、実機評価は今後 |
+| Windows | WinUI 3 / Windows App SDK（技術候補） | SQLite、JSON（設計方針） | 画面・データ連携設計あり。実装・実機試験の最新状態は未確認 |
 | Linux | Python、GTK 4、Libadwaita | SQLite | v0.1.0 開発プレビュー。データ処理の試験済み、GUI実行確認は今後 |
 
 OSごとの標準UIを活用しながら、データモデルと交換形式の共通化を進めています。
@@ -120,7 +132,7 @@ flowchart LR
 
 ### 4. プラットフォーム間のデータ移行
 
-Folia JSON schema 1 を共通の交換形式として、Android・Linux版のインポート／エクスポートを開発しています。未知の項目を可能な限り保持し、不正な階層や壊れたデータを検出した場合に既存データを破壊しないことを重視しています。全機能・全端末の完全互換を保証する段階ではありません。
+Folia JSON schema 1 を共通の交換形式として、Android・Linux版のインポート／エクスポートを開発しています。Windows版でも同じ交換形式の採用を計画しています。未知の項目を可能な限り保持し、不正な階層や壊れたデータを検出した場合に既存データを破壊しないことを重視しています。全機能・全端末の完全互換を保証する段階ではありません。
 
 ## 開発成果・検証状況
 
@@ -132,13 +144,14 @@ Folia JSON schema 1 を共通の交換形式として、Android・Linux版のイ
 | Apple 1.1（12月21日） | iPhone・iPadシミュレータでそれぞれ67件成功。CloudKit開発環境を用いた送受信・更新・削除・競合処理の検証 |
 | Linux 0.1.0（12月23日） | 11件の自動テストと、既存の交換用サンプルデータによる2件の往復試験に合格。Debian向けパッケージを作成 |
 
-CloudKitの検証は開発環境のテスト用データで行ったもので、異なる実機間の運用や公開環境の同期を保証するものではありません。Android・Linuxを含む実機検証や外部ベータ配布を今後進めます。
+CloudKitの検証は開発環境のテスト用データで行ったもので、異なる実機間の運用や公開環境の同期を保証するものではありません。Android・Linuxを含む実機検証や外部ベータ配布を今後進めます。Windows版は設計案を掲載しており、実行・試験の確認が今後の課題です。
 
 ## 開発方針・今後の計画
 
 - 同期・履歴・バックアップの検証と、データ損失を防ぐ設計の改善
 - Apple版の少人数ベータテストと使いやすさの評価
 - Android・Linux版の実機操作確認と交換形式の互換性向上
+- Windows版の開発状況照合、ネイティブUI・JSON受け渡し・実機検証
 - アクセシビリティ、キーボード操作、日本語入力への対応
 
 ## Project ownership
