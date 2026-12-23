@@ -159,4 +159,4 @@ CloudKitの検証は開発環境のテスト用データで行ったもので、
 
 このページでは開発成果の紹介のみを行っています。実在の利用者データ、認証情報、内部設定は掲載していません。
 
-[GitHubプロフィールへ戻る](https://github.com/taicheese2020-design)
+[GitHubプロフィールへ戻る](https://github.com/imamurataichi)
