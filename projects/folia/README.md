@@ -17,6 +17,61 @@ Folia は、ノート・タスク・プロジェクト・目標をひとつの�
 
 上は2026年12月21日のApple版開発画面（当時の表記は Folio）。表示内容は架空のサンプルです。
 
+### Apple版：画面ギャラリー
+
+<p align="center">
+  <img src="images/iphone-slash.png" width="29%" alt="iPhone：スラッシュコマンドでタスクを追加">
+  <img src="images/iphone-month.png" width="29%" alt="iPhone：カレンダーと選択日のタスク">
+</p>
+
+**ブロックエディタ・カレンダー**：文章を書いている途中でもタスクを挿入。期日をカレンダーで確認し、同じタスクデータへアクセスします。
+
+<p align="center">
+  <img src="images/ipad-board.png" width="47%" alt="iPad：未着手・進行中・完了のタスクボード">
+  <img src="images/ipad-home-dark.png" width="47%" alt="iPad：ダークモードのホームとサイドバー">
+</p>
+
+**広い画面での作業・外観切り替え**：サイドバーでページ階層を維持しながらボードを操作。ダークモードでも同じ情報構造を保ちます。
+
+### Android版：画面ギャラリー
+
+<p align="center">
+  <img src="images/android-task-list.png" width="29%" alt="Androidスマートフォン：タスク一覧">
+  <img src="images/android-detail-dark.png" width="29%" alt="Androidスマートフォン：ダークモードの目標とページ編集">
+</p>
+
+<p align="center">
+  <img src="images/android-tablet.png" width="88%" alt="Androidタブレット：ナビゲーションレール・ページ一覧・詳細のアダプティブUI">
+</p>
+
+Android版はRobolectricのネイティブ描画を使ったUIテストで取得した開発画面です。架空の旅行データを表示しており、実機撮影ではありません。狭い画面では下部ナビゲーション、広い画面ではナビゲーションレールと一覧・詳細の並列表示に切り替えます。
+
+Linux版はGUIの実行確認が残っているため、スクリーンショットの掲載は実際の動作確認後に行います。
+
+## UI / UX デザイン
+
+**設計思想：OSに馴染む操作性と、データの一貫性を両立する。**
+
+複数OSで同一の外観を強制するのではなく、操作体系は各プラットフォームに合わせ、ページ・タスク・目標の構造は共通化する方針です。
+
+### デザインの参照基準
+
+| プラットフォーム | 参照する公式デザインガイド | Foliaでの採用・検討内容 |
+| --- | --- | --- |
+| Apple | [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)・[Liquid Glassの採用](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass) | iPhoneのタブバーとiPad・Macのサイドバー、標準のナビゲーション・SF Symbols、対応OSのLiquid Glass素材、システム外観 |
+| Android | [Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)・[Adaptive apps](https://developer.android.com/develop/ui/compose/layouts/adaptive/get-started-with-adaptive-apps) | Material 3の標準コンポーネント、Material Youの配色、画面幅に応じたナビゲーションと一覧・詳細表示 |
+| Linux | [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/) | GTK 4・Libadwaita、GNOME向け標準ウィジェットとサイドバーを用いたデスクトップ設計 |
+
+### Foliaで重視している体験
+
+- **迷わず記録する**：ホームから最近のページ・今日のタスクへ直接移動。編集バーとブロック入力は本文の近くに配置。
+- **文脈を失わない**：タスクから元のノートへ移動でき、進捗や期限の変更を元のデータに反映。
+- **画面の大きさを活かす**：スマートフォンでは単一画面の移動、タブレットやデスクトップでは一覧・編集領域を並べる。
+- **状態を伝える**：未着手・進行中・完了は色に加えてアイコン、ラベルや取り消し線で区別。
+- **自分に合った外観**：ライト／ダークとOSの設定を活用し、内容が中心になる画面を目指す。
+
+日本語入力・大きい文字サイズ・キーボード操作・読み上げなどのアクセシビリティについても改善を続けています。すべてのOSでの適合性を保証する段階ではありません。
+
 ## 開発した機能
 
 | 機能 | 内容 |
